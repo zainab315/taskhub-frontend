@@ -1,16 +1,61 @@
-# React + Vite
+﻿# TaskHub - Task Management Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TaskHub is a task management application built with React and Node.js.
 
-Currently, two official plugins are available:
+## Features
+- Create new tasks
+- View all tasks
+- Edit task titles
+- Delete tasks
+- Mark tasks as completed or pending
+- Filter tasks by status
+- Dashboard with task statistics
+- Responsive user interface
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology Stack
+- React
+- Vite
+- JavaScript
+- CSS
+- Node.js
+- Express.js
+- PostgreSQL
+- Docker
 
-## React Compiler
+## Prerequisites
+- Node.js and npm
+- Docker Desktop
+- Git
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
 
-## Expanding the ESLint configuration
+Clone the repository:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    git clone https://github.com/zainab315/taskhub-frontend.git
+
+Open the project:
+
+    cd taskhub-frontend
+
+Install dependencies:
+
+    npm install
+
+Configure the API URL in your .env file:
+
+    VITE_API_URL=http://localhost:3000
+
+Start the development server:
+
+    npm run dev
+
+Open http://localhost:5173 in your browser.
+
+## Backend Repository
+
+https://github.com/zainab315/taskhub-backend
+
+The backend API must be running for task management features to work.
+
+## License
+This project is developed for educational purposes.
