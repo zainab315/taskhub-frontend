@@ -26,7 +26,10 @@ function App() {
   }
 
   useEffect(() => {
-    fetchTasks()
+    async function loadTasks() {
+      await fetchTasks()
+    }
+    loadTasks()
   }, [])
 
   async function addTask(e) {
@@ -360,3 +363,4 @@ function App() {
 }
 
 export default App
+
