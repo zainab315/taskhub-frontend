@@ -59,3 +59,18 @@ The backend API must be running for task management features to work.
 
 ## License
 This project is developed for educational purposes.
+
+## Live Deployment
+
+- **Frontend:** https://gray-mushroom-0bedd1700.8.azurestaticapps.net
+- **Backend API:** https://taskhub-api.duckdns.org
+- **API Health Check:** https://taskhub-api.duckdns.org/api/health
+
+The frontend is deployed using Azure Static Web Apps.
+The backend API runs on Azure Virtual Machine Scale Set instances.
+PostgreSQL is hosted privately in the Azure virtual network.
+
+The application supports creating, viewing, editing, deleting, and
+marking tasks as completed or pending. Task data is stored in PostgreSQL.
+
+Frontend deployment is automated through GitHub Actions.
