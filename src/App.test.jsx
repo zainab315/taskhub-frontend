@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react'
 import App from './App'
 
@@ -146,6 +146,38 @@ describe('TaskHub Application', () => {
     await waitFor(() => {
       expect(screen.queryByText('Complete assignment')).not.toBeInTheDocument()
     })
+  })
+
+  it('rejects a blank new task title', async () => {
+    fetch.mockResolvedValueOnce(mockResponse(sampleTasks))
+
+    render(<App />)
+    await screen.findByText('Complete assignment')
+
+    fireEvent.click(screen.getByRole('button', { name: /add new task/i }))
+    fireEvent.change(screen.getByPlaceholderText('Enter your task title...'), {
+      target: { value: '   ' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Create Task' }))
+
+    expect(await screen.findByText('Please enter a task title.')).toBeInTheDocument()
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('rejects a blank updated task title', async () => {
+    fetch.mockResolvedValueOnce(mockResponse(sampleTasks))
+
+    render(<App />)
+    await screen.findByText('Complete assignment')
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Edit' })[0])
+    fireEvent.change(screen.getByPlaceholderText('Enter updated task title...'), {
+      target: { value: '   ' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }))
+
+    expect(await screen.findByText('Task title is required.')).toBeInTheDocument()
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 })
 
