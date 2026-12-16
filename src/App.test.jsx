@@ -212,5 +212,29 @@ describe('TaskHub Application', () => {
       expect(screen.getAllByText('Completed')).toHaveLength(2)
     })
   })
+
+  it('does not delete a task when deletion is cancelled', async () => {
+    confirm.mockReturnValueOnce(false)
+    fetch.mockResolvedValueOnce(mockResponse(sampleTasks))
+
+    render(<App />)
+    await screen.findByText('Complete assignment')
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Delete' })[0])
+
+    expect(confirm).toHaveBeenCalledTimes(1)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('Complete assignment')).toBeInTheDocument()
+  })
+
+  it('displays an error when the backend connection fails', async () => {
+    fetch.mockRejectedValueOnce(new Error('Network error'))
+
+    render(<App />)
+
+    expect(
+      await screen.findByText('Backend connection failed. Check your backend.'),
+    ).toBeInTheDocument()
+  })
 })
 
