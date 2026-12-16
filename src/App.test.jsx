@@ -179,5 +179,38 @@ describe('TaskHub Application', () => {
     expect(await screen.findByText('Task title is required.')).toBeInTheDocument()
     expect(fetch).toHaveBeenCalledTimes(1)
   })
+
+  it('marks a pending task as completed', async () => {
+    const updatedTasks = [
+      { id: 1, title: 'Complete assignment', completed: true },
+      sampleTasks[1],
+    ]
+
+    fetch
+      .mockResolvedValueOnce(mockResponse(sampleTasks))
+      .mockResolvedValueOnce(mockResponse(updatedTasks[0]))
+      .mockResolvedValueOnce(mockResponse(updatedTasks))
+
+    render(<App />)
+    await screen.findByText('Complete assignment')
+
+    fireEvent.click(screen.getAllByRole('button', {
+      name: 'Toggle task completion',
+    })[0])
+
+    await waitFor(() => {
+      expect(fetch).toHaveBeenCalledWith(
+        expect.stringContaining('/api/tasks/1'),
+        expect.objectContaining({
+          method: 'PATCH',
+          body: JSON.stringify({ completed: true }),
+        }),
+      )
+    })
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Completed')).toHaveLength(2)
+    })
+  })
 })
 
